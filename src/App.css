@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css?family=Poppins:400,500");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #072f5f;
+  font-family: "Poppins", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ✅ Container utama */
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* jarak semua sisi */
+  overflow-x: hidden;
+}
+
+/* ✅ Card */
+.card {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 30px 20px -10px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+/* ================= TOP ================= */
+
+.card .top {
+  position: relative;
+  height: 320px;
+  color: #fff;
+  background: url("../src/assets/me.jpeg") no-repeat center;
+  background-size: cover; /* ✅ biar responsive */
+}
+
+/* overlay gradient */
+.card .top::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* social button */
+.social-buttons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px;
+}
+
+.social-buttons.right {
+  right: 0;
+  left: auto;
+}
+
+.social-buttons button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.social-buttons i {
+  color: #adc0d8;
+  font-size: 1rem;
+}
+
+.social-buttons button:hover i {
+  color: #fff;
+  transform: scale(1.3);
+}
+
+/* text */
+.text {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  z-index: 2;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.title {
+  font-size: 15px;
+}
+
+.title2 {
+  font-size: 12px;
+}
+
+/* ================= BOTTOM ================= */
+
+.card .bottom {
+  padding: 15px;
+  background-color: #3895d3;
+}
+
+.desc {
+  font-size: 10px;
+  color: #fff;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* badges */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.height {
+  background-color: #1261a0;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 8px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .card {
+    max-width: 360px;
+  }
+
+  .top {
+    height: 320px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #root {
+    padding: 15px;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+
+  .top {
+    height: 280px;
+  }
+
+  .name {
+    font-size: 1.1rem;
+  }
+
+  .title {
+    font-size: 0.7rem;
+  }
+}
